@@ -94,8 +94,8 @@ function loadPalette(p: SavedPalette) {
 }
 
 function onKey(e: KeyboardEvent) {
-  const t = e.target as HTMLElement;
-  if (t.closest('input, textarea, select, [contenteditable]') || e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target;
+  if ((t instanceof Element && t.closest('input, textarea, select, [contenteditable]')) || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.code === 'Space') {
     e.preventDefault();
     regenerate();
