@@ -6,15 +6,15 @@
 
 **Generate harmonious color palettes, check WCAG contrast, build gradients and export to CSS, Tailwind, SCSS or JSON.**
 
-[![CI](https://github.com/OWNER/colorcraft/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/colorcraft/actions/workflows/ci.yml)
-[![Pages](https://github.com/OWNER/colorcraft/actions/workflows/pages.yml/badge.svg)](https://OWNER.github.io/colorcraft/)
-[![Release](https://img.shields.io/github/v/release/OWNER/colorcraft?sort=semver)](https://github.com/OWNER/colorcraft/releases)
+[![CI](https://github.com/IvanowGG/colorcraft/actions/workflows/ci.yml/badge.svg)](https://github.com/IvanowGG/colorcraft/actions/workflows/ci.yml)
+[![Pages](https://github.com/IvanowGG/colorcraft/actions/workflows/pages.yml/badge.svg)](https://ivanowgg.github.io/colorcraft/)
+[![Release](https://img.shields.io/github/v/release/IvanowGG/colorcraft?sort=semver)](https://github.com/IvanowGG/colorcraft/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Vue 3](https://img.shields.io/badge/Vue-3-42b883?logo=vuedotjs&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 
-[**Open the app →**](https://OWNER.github.io/colorcraft/)
+[**Open the app →**](https://ivanowgg.github.io/colorcraft/)
 
 <img src="docs/screenshots/home-light.png" alt="colorcraft palette view in light mode" width="900" />
 
@@ -45,8 +45,8 @@ npm run dev          # http://localhost:5173
 
 | Way | How |
 | --- | --- |
-| **Use it online** | `https://OWNER.github.io/colorcraft/` |
-| **Release zip** | Download `colorcraft-vX.Y.Z.zip` from [Releases](https://github.com/OWNER/colorcraft/releases), unzip it, and serve it with any static server (`npx serve .`). It is built with relative paths. |
+| **Use it online** | `https://ivanowgg.github.io/colorcraft/` |
+| **Release zip** | Download `colorcraft-vX.Y.Z.zip` from [Releases](https://github.com/IvanowGG/colorcraft/releases), unzip it, and serve it with any static server (`npx serve .`). It is built with relative paths. |
 | **From source** | `npm install && npm run build`. The static site is written to `dist/`. |
 | **Your own GitHub Pages** | Fork the repo and set *Settings → Pages → Source* to **GitHub Actions**. `pages.yml` builds with your repository name as the base path. |
 
