@@ -26,6 +26,7 @@
 - **Generate with <kbd>Space</kbd>**, lock any color (click the padlock or press <kbd>1</kbd>–<kbd>8</kbd>), edit the hex in place or with the native color picker, and add or remove colors (2–8 per palette).
 - **WCAG 2.2 contrast checker**: pick text and background colors from the palette or type a hex. You get the ratio, AA/AAA results for normal and large text, and a live text preview. It starts with the most readable pair in the palette.
 - **Contrast matrix**: every text and background pair in the palette at a glance. Pairs that pass AA are highlighted.
+- **Color-blindness preview**: see the palette as people with protanopia, deuteranopia, tritanopia or achromatopsia see it. It uses the Machado et al. (2009) matrices in linear RGB. Only the strip is simulated, so hex values and exports stay unchanged.
 - **Gradient builder**: linear, radial or conic, with an angle slider and a choice of palette stops. Copy the CSS with one click.
 - **Export** to CSS custom properties, SCSS variables, a Tailwind `theme.extend.colors` config or JSON (hex plus RGB). Copy it or download it as a file.
 - **Shareable URLs**: the palette, its locks and the harmony mode always live in the URL hash (`#264653~-2a9d8f-…/triadic`). Copy the address bar or press **Share**.
@@ -94,6 +95,7 @@ export default {
 | --- | --- | --- |
 | Hash | `#0b132b-1c2541~-3a506b/triadic` | Palette colors (`~` = locked) and harmony mode |
 | `?theme=` | `?theme=dark` | Force light or dark mode without changing your saved preference |
+| `?vision=` | `?vision=deuteranopia` | Start with a color-vision simulation (`protanopia`, `deuteranopia`, `tritanopia`, `achromatopsia`) |
 
 | Build variable | Default | Purpose |
 | --- | --- | --- |
@@ -105,6 +107,7 @@ export default {
 | --- | --- |
 | ![Light](docs/screenshots/home-light.png) | ![Dark](docs/screenshots/home-dark.png) |
 | ![Contrast matrix, gradient and export](docs/screenshots/tools-light.png) | ![Full page, dark](docs/screenshots/full-dark.png) |
+| ![Deuteranopia preview](docs/screenshots/vision-light.png) | |
 
 <p align="center">
   <img src="docs/screenshots/mobile-light.png" width="260" alt="Mobile, light" />
@@ -131,6 +134,7 @@ src/
     ├── exporters.ts           # export formats
     ├── share.ts               # URL-hash encode/decode
     ├── gradient.ts            # gradient CSS
+    ├── vision.ts              # color-vision-deficiency simulation
     └── saved.ts               # saved palettes in localStorage
 ```
 
@@ -139,7 +143,7 @@ src/
 ```bash
 npm run lint        # ESLint (TypeScript + Vue)
 npm run typecheck   # vue-tsc
-npm test            # Vitest: 25 tests
+npm test            # Vitest: 30 tests
 npm run build       # dist/
 npm run preview     # http://localhost:4302/colorcraft/
 ```
@@ -148,7 +152,6 @@ The tests check the color math against reference values (21:1 for black on white
 
 ## Roadmap
 
-- [ ] Color-blindness simulation (protanopia, deuteranopia, tritanopia)
 - [ ] Extract a palette from an uploaded image
 - [ ] OKLCH-based harmonies and export
 - [ ] Shade scales (50–950) for each color in the Tailwind export

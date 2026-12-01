@@ -1,6 +1,6 @@
 {
   "name": "colorcraft",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Palette generator with color harmonies, WCAG contrast checks, gradients and exports.",

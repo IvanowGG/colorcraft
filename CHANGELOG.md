@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
+### Added
+- Color-blindness preview (protanopia, deuteranopia, tritanopia, achromatopsia) for the palette strip, plus a `?vision=` URL parameter.
+
 ## [1.0.0] - 2026-12-01
 
 ### Added
@@ -18,5 +23,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Light and dark themes, keyboard shortcuts and a responsive layout.
 - CI (lint, vue-tsc, Vitest, build), GitHub Pages deployment and tagged releases with a portable zip.
 
-[Unreleased]: https://github.com/OWNER/colorcraft/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/OWNER/colorcraft/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/OWNER/colorcraft/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/OWNER/colorcraft/releases/tag/v1.0.0
