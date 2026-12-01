@@ -7,10 +7,10 @@ const props = defineProps<{ colors: string[] }>();
 
 const type = ref<GradientType>('linear');
 const angle = ref(135);
-const included = ref<boolean[]>(props.colors.map((_, i) => i < 3));
+const included = ref<boolean[]>(props.colors.map(() => true));
 watch(
   () => props.colors.length,
-  (n) => (included.value = Array.from({ length: n }, (_, i) => included.value[i] ?? false)),
+  (n) => (included.value = Array.from({ length: n }, (_, i) => included.value[i] ?? true)),
 );
 
 const stops = computed(() => {

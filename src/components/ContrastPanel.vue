@@ -77,7 +77,7 @@ const cell = (a: string, b: string) => contrast(a, b);
       </div>
     </div>
 
-    <details class="matrix">
+    <details class="matrix" open>
       <summary>Contrast matrix for the whole palette</summary>
       <div class="table-wrap">
         <table>
