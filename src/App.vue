@@ -183,6 +183,7 @@ footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding-to
   .gen kbd { display: none; }
   .hint { display: none; }
   .bar { width: 100%; }
-  select { flex: 1; min-width: 0; }
+  select { flex: 1 1 100%; min-width: 0; }
+  .gen { flex: 1; justify-content: center; }
 }
 </style>

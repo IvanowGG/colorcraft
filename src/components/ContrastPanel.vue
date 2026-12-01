@@ -1,11 +1,19 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { contrast, parseHex, wcag } from '../lib/color';
+import { contrast, luminance, parseHex, wcag } from '../lib/color';
 
 const props = defineProps<{ colors: string[] }>();
 
-const fg = ref(props.colors[0] ?? '#000000');
-const bg = ref(props.colors[props.colors.length - 1] ?? '#ffffff');
+// start with the most readable pair in the palette
+function bestPair(c: string[]): [string, string] {
+  let best: [string, string] = [c[0], c[c.length - 1]];
+  let score = 0;
+  for (const a of c) for (const b of c) if (contrast(a, b) > score) [score, best] = [contrast(a, b), [a, b]];
+  return luminance(best[0]) < luminance(best[1]) ? best : [best[1], best[0]];
+}
+const [initFg, initBg] = bestPair(props.colors);
+const fg = ref(initFg);
+const bg = ref(initBg);
 watch(
   () => props.colors,
   (c, old) => {

@@ -22,7 +22,7 @@ describe('<App>', () => {
     const hexes = w.findAll('input.hex').map((i) => (i.element as HTMLInputElement).value);
     expect(hexes).toEqual(['000000', 'FFFFFF', 'FF0000']);
     expect((w.find('select').element as HTMLSelectElement).value).toBe('triadic');
-    expect(w.text()).toContain('5.25'); // black on red
+    expect(w.text()).toContain('21.00'); // most readable pair: black on white
     w.unmount();
   });
 
