@@ -3,8 +3,9 @@ import { computed } from 'vue';
 import { formatHsl, hexToHsl, parseHex, readableOn } from '../lib/color';
 import type { Swatch } from '../lib/harmony';
 import { useClipboard } from '../composables/clipboard';
+import { simulate, type Vision } from '../lib/vision';
 
-const props = defineProps<{ swatches: Swatch[] }>();
+const props = withDefaults(defineProps<{ swatches: Swatch[]; vision?: Vision }>(), { vision: 'normal' });
 const emit = defineEmits<{
   toggleLock: [index: number];
   update: [index: number, hex: string];
@@ -14,7 +15,10 @@ const emit = defineEmits<{
 
 const { copied, copy } = useClipboard();
 const view = computed(() =>
-  props.swatches.map((s) => ({ ...s, text: readableOn(s.hex), hsl: formatHsl(hexToHsl(s.hex)) })),
+  props.swatches.map((s) => {
+    const shown = simulate(s.hex, props.vision);
+    return { ...s, shown, text: readableOn(shown), hsl: formatHsl(hexToHsl(s.hex)) };
+  }),
 );
 
 function onHexInput(i: number, e: Event) {
@@ -30,7 +34,7 @@ function onHexInput(i: number, e: Event) {
         v-for="(s, i) in view"
         :key="i"
         class="swatch"
-        :style="{ background: s.hex, color: s.text }"
+        :style="{ background: s.shown, color: s.text }"
         :aria-label="`Color ${i + 1}: ${s.hex}${s.locked ? ', locked' : ''}`"
       >
         <div class="actions">

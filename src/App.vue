@@ -5,6 +5,7 @@ import { hexToHsl, hslToHex } from './lib/color';
 import { decode, encode, toSwatches } from './lib/share';
 import { addSaved, loadSaved, persistSaved, type SavedPalette } from './lib/saved';
 import { useClipboard } from './composables/clipboard';
+import { VISIONS, type Vision } from './lib/vision';
 import PaletteStrip from './components/PaletteStrip.vue';
 import ContrastPanel from './components/ContrastPanel.vue';
 import GradientPanel from './components/GradientPanel.vue';
@@ -18,6 +19,7 @@ const swatches = ref<Swatch[]>(fromUrl ? toSwatches(fromUrl) : DEFAULT);
 const mode = ref<Harmony>(fromUrl?.mode ?? 'analogous');
 const colors = computed(() => swatches.value.map((s) => s.hex));
 const saved = ref<SavedPalette[]>(loadSaved());
+const vision = ref<Vision>((new URLSearchParams(location.search).get('vision') as Vision) || 'normal');
 const { copied, copy } = useClipboard();
 
 // theme: ?theme= forces, else saved choice, else system preference
@@ -142,7 +144,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
       </div>
     </header>
 
-    <PaletteStrip :swatches="swatches" @toggle-lock="toggleLock" @update="update" @remove="remove" @add="add" />
+    <PaletteStrip :swatches="swatches" :vision="vision" @toggle-lock="toggleLock" @update="update" @remove="remove" @add="add" />
+    <div class="vision">
+      <label for="vision">Preview as</label>
+      <select id="vision" v-model="vision">
+        <option v-for="v in VISIONS" :key="v.id" :value="v.id">{{ v.label }}</option>
+      </select>
+      <span v-if="vision !== 'normal'" class="sim-note">Simulated colors are shown in the strip. Hex values and exports are unchanged.</span>
+    </div>
     <p class="hint">
       <kbd>Space</kbd> generate · <kbd>1</kbd>–<kbd>8</kbd> lock a color · <kbd>S</kbd> save · <kbd>D</kbd> dark mode. The URL always holds the palette, so you can share it as is.
     </p>
@@ -171,6 +180,9 @@ select { padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); 
 .gen kbd { font-family: var(--mono); font-size: 0.7rem; padding: 1px 6px; border-radius: 5px; background: color-mix(in srgb, var(--ink-text) 20%, transparent); }
 .icon-only { padding: 9px 10px; }
 .hint { margin: -6px 0 0; color: var(--muted); font-size: 0.84rem; text-align: center; }
+.vision { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: -8px; font-size: 0.86rem; color: var(--muted); }
+.vision select { padding: 6px 10px; font-size: 0.86rem; }
+.sim-note { color: var(--ring); }
 .hint kbd { font-family: var(--mono); font-size: 0.75rem; padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--panel); }
 main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 .wide { grid-column: 1 / -1; }
