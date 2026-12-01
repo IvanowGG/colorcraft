@@ -1,0 +1,28 @@
+{
+  "name": "colorcraft",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Palette generator with color harmonies, WCAG contrast checks, gradients and exports.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4302 --strictPort",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vue/test-utils": "^2.6.0",
+    "jsdom": "^31.0.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^4.1.12",
+    "vue-tsc": "^3.3.14"
+  }
+}
